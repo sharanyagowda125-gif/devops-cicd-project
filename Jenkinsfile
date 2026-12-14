@@ -1,23 +1,25 @@
+
 pipeline {
     agent any
 
     stages {
         stage('Checkout') {
             steps {
-                echo 'Checking out project'
+                echo 'GitHub checkout successful'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building application'
+                echo 'Building Docker image'
+                bat 'docker build -t devops-cicd-project .'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing application'
-                bat 'python --version'
+                echo 'Checking Docker image'
+                bat 'docker images devops-cicd-project'
             }
         }
     }
